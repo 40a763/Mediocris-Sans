@@ -1,21 +1,25 @@
 """Rebuild the Linea Sans variable font files from the TTX source.
 
-Requirements: fonttools[woff] (see requirements.txt).
-Usage: python sources/build.py
+Requirements: fonttools[woff] and ttfautohint 1.8.4 on PATH (or set TTFAUTOHINT).
+Usage: python sources/build.py [--unhinted-only | --hinted-only]
 """
 
+import argparse
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 
 from fontTools.ttLib import TTFont
+from hint import build_hinted
 
 ROOT = Path(__file__).resolve().parent.parent
 FAMILIES = ("LineaSans", "LineaSansMono")
 
 
-def build(family: str) -> None:
+def build(family: str, tool: str | None, hinted_only: bool) -> None:
     source = ROOT / "sources" / f"{family}-VF.ttx"
     destination = ROOT / "fonts" / family
     destination.mkdir(parents=True, exist_ok=True)
@@ -26,12 +30,25 @@ def build(family: str) -> None:
             [sys.executable, "-m", "fontTools.ttx", "-q", "-o", str(compiled), str(source)],
             check=True,
         )
-        font = TTFont(compiled)
-        font.save(ttf)
-        font.flavor = "woff2"
-        font.save(destination / f"{family}-VF.woff2")
+        if tool:
+            build_hinted(compiled, family, destination, tool)
+        if not hinted_only:
+            font = TTFont(compiled)
+            font.save(ttf)
+            font.flavor = "woff2"
+            font.save(destination / f"{family}-VF.woff2")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--unhinted-only", action="store_true")
+    mode.add_argument("--hinted-only", action="store_true")
+    args = parser.parse_args()
+    exe = None
+    if not args.unhinted_only:
+        exe = shutil.which(os.environ.get("TTFAUTOHINT", "ttfautohint"))
+        if not exe:
+            parser.error("Set TTFAUTOHINT to the executable path or pass --unhinted-only.")
     for family in FAMILIES:
-        build(family)
+        build(family, exe, args.hinted_only)
