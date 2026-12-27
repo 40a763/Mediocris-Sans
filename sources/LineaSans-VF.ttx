@@ -359771,8 +359771,8 @@
       </tuple>
       <tuple>
         <coord axis="wght" min="0.0" value="0.1842" max="0.34"/>
-        <delta pt="0" x="0" y="-5"/>
-        <delta pt="1" x="0" y="-5"/>
+        <delta pt="0" x="0" y="-9"/>
+        <delta pt="1" x="0" y="-9"/>
         <delta pt="2" x="0" y="0"/>
         <delta pt="3" x="0" y="0"/>
         <delta pt="4" x="0" y="0"/>
@@ -359809,8 +359809,8 @@
       <tuple>
         <coord axis="wght" min="0.0" value="0.1842" max="0.34"/>
         <coord axis="opsz" min="0.26056" value="0.51825" max="1.0"/>
-        <delta pt="0" x="0" y="5"/>
-        <delta pt="1" x="0" y="5"/>
+        <delta pt="0" x="0" y="9"/>
+        <delta pt="1" x="0" y="9"/>
         <delta pt="2" x="0" y="0"/>
         <delta pt="3" x="0" y="0"/>
         <delta pt="4" x="0" y="0"/>
@@ -359848,8 +359848,8 @@
       <tuple>
         <coord axis="wght" min="0.0" value="0.1842" max="0.34"/>
         <coord axis="opsz" min="0.51825" value="1.0" max="1.0"/>
-        <delta pt="0" x="0" y="5"/>
-        <delta pt="1" x="0" y="5"/>
+        <delta pt="0" x="0" y="9"/>
+        <delta pt="1" x="0" y="9"/>
         <delta pt="2" x="0" y="0"/>
         <delta pt="3" x="0" y="0"/>
         <delta pt="4" x="0" y="0"/>
@@ -359886,8 +359886,8 @@
       </tuple>
       <tuple>
         <coord axis="wght" min="0.1842" value="0.34" max="0.4772"/>
-        <delta pt="0" x="0" y="-6"/>
-        <delta pt="1" x="0" y="-6"/>
+        <delta pt="0" x="0" y="-11"/>
+        <delta pt="1" x="0" y="-11"/>
         <delta pt="2" x="0" y="0"/>
         <delta pt="3" x="0" y="0"/>
         <delta pt="4" x="0" y="0"/>
@@ -359924,8 +359924,8 @@
       <tuple>
         <coord axis="wght" min="0.1842" value="0.34" max="0.4772"/>
         <coord axis="opsz" min="0.26056" value="0.51825" max="1.0"/>
-        <delta pt="0" x="0" y="6"/>
-        <delta pt="1" x="0" y="6"/>
+        <delta pt="0" x="0" y="11"/>
+        <delta pt="1" x="0" y="11"/>
         <delta pt="2" x="0" y="0"/>
         <delta pt="3" x="0" y="0"/>
         <delta pt="4" x="0" y="0"/>
@@ -359963,8 +359963,8 @@
       <tuple>
         <coord axis="wght" min="0.1842" value="0.34" max="0.4772"/>
         <coord axis="opsz" min="0.51825" value="1.0" max="1.0"/>
-        <delta pt="0" x="0" y="6"/>
-        <delta pt="1" x="0" y="6"/>
+        <delta pt="0" x="0" y="11"/>
+        <delta pt="1" x="0" y="11"/>
         <delta pt="2" x="0" y="0"/>
         <delta pt="3" x="0" y="0"/>
         <delta pt="4" x="0" y="0"/>
@@ -360001,8 +360001,8 @@
       </tuple>
       <tuple>
         <coord axis="wght" min="0.34" value="0.4772" max="0.5714"/>
-        <delta pt="0" x="0" y="-5"/>
-        <delta pt="1" x="0" y="-5"/>
+        <delta pt="0" x="0" y="-9"/>
+        <delta pt="1" x="0" y="-9"/>
         <delta pt="2" x="0" y="0"/>
         <delta pt="3" x="0" y="0"/>
         <delta pt="4" x="0" y="0"/>
@@ -360039,8 +360039,8 @@
       <tuple>
         <coord axis="wght" min="0.34" value="0.4772" max="0.5714"/>
         <coord axis="opsz" min="0.26056" value="0.51825" max="1.0"/>
-        <delta pt="0" x="0" y="5"/>
-        <delta pt="1" x="0" y="5"/>
+        <delta pt="0" x="0" y="9"/>
+        <delta pt="1" x="0" y="9"/>
         <delta pt="2" x="0" y="0"/>
         <delta pt="3" x="0" y="0"/>
         <delta pt="4" x="0" y="0"/>
@@ -360078,8 +360078,8 @@
       <tuple>
         <coord axis="wght" min="0.34" value="0.4772" max="0.5714"/>
         <coord axis="opsz" min="0.51825" value="1.0" max="1.0"/>
-        <delta pt="0" x="0" y="5"/>
-        <delta pt="1" x="0" y="5"/>
+        <delta pt="0" x="0" y="9"/>
+        <delta pt="1" x="0" y="9"/>
         <delta pt="2" x="0" y="0"/>
         <delta pt="3" x="0" y="0"/>
         <delta pt="4" x="0" y="0"/>
