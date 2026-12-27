@@ -68,11 +68,11 @@ def instances(fam, work):
     for wd, w, op, it in product(
         [75, 100, 125],
         [200, 400, 700, 900],
-        [0, 100] if fam == "LineaSans" else [0],
-        [0, 1] if fam == "LineaSans" else [0],
+        [0, 100] if fam == "MediocrisSans" else [0],
+        [0, 1] if fam == "MediocrisSans" else [0],
     ):
         loc = {"wdth": wd, "wght": w}
-        if fam == "LineaSans":
+        if fam == "MediocrisSans":
             loc.update(opsz=op, ital=it)
         yield loc, work / (fam + "-" + "-".join(map(str, [wd, w, op, it])))
 

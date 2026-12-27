@@ -1,4 +1,4 @@
-"""Rebuild the Linea Sans variable font files from the TTX source.
+"""Rebuild the Mediocris Sans variable font files from the TTX source.
 
 Requirements: fonttools[woff] and ttfautohint 1.8.4 on PATH (or set TTFAUTOHINT).
 Usage: python sources/build.py [--unhinted-only | --hinted-only]
@@ -16,7 +16,7 @@ from fontTools.ttLib import TTFont
 from hint import build_hinted
 
 ROOT = Path(__file__).resolve().parent.parent
-FAMILIES = ("LineaSans", "LineaSansMono")
+FAMILIES = ("MediocrisSans", "MediocrisSansMono")
 
 
 def build(family: str, tool: str | None, hinted_only: bool) -> None:

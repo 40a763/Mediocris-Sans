@@ -50,5 +50,5 @@ if __name__ == "__main__":
         if len(sys.argv) > 1
         else Path(__file__).resolve().parent.parent / "fonts"
     )
-    for family in ["LineaSans", "LineaSansMono"]:
+    for family in ["MediocrisSans", "MediocrisSansMono"]:
         verify(root / family / (family + "-Hinted-VF.ttf"))
