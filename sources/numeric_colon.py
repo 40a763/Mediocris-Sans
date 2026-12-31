@@ -24,7 +24,7 @@ def locations(font, names):
     # Sample actual normalized master peaks, including the former width default.
     if 'gvar' not in font:
         return [{}]
-    peaks = {a.axisTag: {0} for a in font['fvar'].axes if a.axisTag != 'SPEC'}
+    peaks = {a.axisTag: {0} for a in font['fvar'].axes if a.axisTag != 'SPAC'}
     for name in names:
         for v in font['gvar'].variations[name]:
             for tag, (_, peak, _) in v.axes.items():
@@ -45,7 +45,7 @@ def centered(font, original, target, reference, model, samples):
     classes[target] = classes.get(original, 1)
     if 'gvar' not in font:
         return
-    # Component shifts and phantom advances are independent: preserve SPEC, too.
+    # Component shifts and phantom advances are independent: preserve SPAC, too.
     variations = []
     for v in font['gvar'].variations[original]:
         phantom = [p or (0, 0) for p in v.coordinates[-4:]]

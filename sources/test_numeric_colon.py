@@ -15,9 +15,9 @@ def check(path):
     font = hb.Font(hb.Face(data.getvalue()))
     names = tt.getGlyphOrder()
     axes = {a.axisTag: a for a in tt['fvar'].axes} if 'fvar' in tt else {}
-    values = {'wdth': [80, 100, 120] if 'SPEC' in axes else [75, 100, 125],
+    values = {'wdth': [80, 100, 120] if 'SPAC' in axes else [75, 100, 125],
               'wght': [200, 400, 650, 900], 'opsz': [0, 20, 72, 100],
-              'ital': [0, .5, 1], 'SPEC': [0, 100]}
+              'ital': [0, .5, 1], 'SPAC': [0, 100]}
 
     def shape(text, features):
         buf = hb.Buffer()

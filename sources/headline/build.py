@@ -176,15 +176,15 @@ def build(destination=None, source=None):
     f['OS/2'].usWidthClass=5; f['OS/2'].usWeightClass=400
     n=f['name'];n.names=[r for r in n.names if 'hubotsans' not in r.toUnicode().lower().replace(' ','')]
     balance_fives(f)
-    for key,value in {1:family,2:'Regular',3:'2.012;UKWN;'+prefix+'-Regular',4:family,5:'Version 2.012',6:prefix+'-Regular',13:'Licensed under the SIL Open Font License, Version 1.1.',14:'https://openfontlicense.org/',16:family,17:'Regular',25:prefix}.items(): n.setName(value,key,3,1,1033)
-    f['head'].fontRevision=2.012
+    for key,value in {1:family,2:'Regular',3:'2.013;UKWN;'+prefix+'-Regular',4:family,5:'Version 2.013',6:prefix+'-Regular',13:'Licensed under the SIL Open Font License, Version 1.1.',14:'https://openfontlicense.org/',16:family,17:'Regular',25:prefix}.items(): n.setName(value,key,3,1,1033)
+    f['head'].fontRevision=2.013
     # Right phantom only: keep outlines, component offsets and mark anchors fixed.
     from fontTools.ttLib.tables._f_v_a_r import Axis
-    spec=Axis();spec.axisTag='SPEC';spec.minValue=spec.defaultValue=0;spec.maxValue=100
-    spec.axisNameID=n.addMultilingualName({'en':'Spacing'},mac=False)
-    f['fvar'].axes.append(spec)
-    f['avar'].segments['SPEC']={-1.0:-1.0,0.0:0.0,1.0:1.0}
-    for inst in f['fvar'].instances:inst.coordinates['SPEC']=0
+    spacing=Axis();spacing.axisTag='SPAC';spacing.minValue=spacing.defaultValue=0;spacing.maxValue=100
+    spacing.axisNameID=n.addMultilingualName({'en':'Spacing'},mac=False)
+    f['fvar'].axes.append(spacing)
+    f['avar'].segments['SPAC']={-1.0:-1.0,0.0:0.0,1.0:1.0}
+    for inst in f['fvar'].instances:inst.coordinates['SPAC']=0
     regions=f['GDEF'].table.VarStore.VarRegionList
     for region in regions.Region:
         neutral=ot.VarRegionAxis();neutral.StartCoord=neutral.PeakCoord=neutral.EndCoord=0
@@ -195,7 +195,7 @@ def build(destination=None, source=None):
         z=f['glyf'][g]
         count=len(z.components) if z.isComposite() else len(getattr(z,'coordinates',()))
         delta=[None]*count+[(0,0),(100,0),(0,0),(0,0)]
-        f['gvar'].variations[g].append(TupleVariation({'SPEC':(0,1,1)},delta))
+        f['gvar'].variations[g].append(TupleVariation({'SPAC':(0,1,1)},delta))
     widths={80:'Condensed',100:'Normal',120:'Expanded'}
     weights=dict(zip(range(200,901,100),'ExtraLight Light Regular Medium SemiBold Bold ExtraBold Black'.split()))
     for inst in f['fvar'].instances:
@@ -211,14 +211,14 @@ def build(destination=None, source=None):
             if link and value==default:entry['linkedValue']=link
             entries.append(entry)
         axes.append(dict(tag=tag,name=name,values=entries))
-    axes.append(dict(tag='SPEC',name='Spacing',values=[dict(value=0,name='Default',flags=2),dict(value=100,name='Loose')]))
+    axes.append(dict(tag='SPAC',name='Spacing',values=[dict(value=0,name='Default',flags=2),dict(value=100,name='Loose')]))
     buildStatTable(f,axes,elidedFallbackName=2,macNames=False)
     n.removeUnusedNames(f)
     install_numeric_colon(f)
     f.save(root/(prefix+'-VF.ttf'))
     f.flavor='woff2'; f.save(root/(prefix+'-VF.woff2'));f.flavor=None
     f=TTFont(root/(prefix+'-VF.ttf'),recalcTimestamp=False)
-    regular=instantiateVariableFont(f,dict(wght=400,wdth=100,ital=0,SPEC=0))
+    regular=instantiateVariableFont(f,dict(wght=400,wdth=100,ital=0,SPAC=0))
     regular['name'].removeNames(nameID=25)
     regular.save(root/(prefix+'-Regular.ttf'))
 

@@ -20,10 +20,10 @@ AXES = {
     'wdth': (80, 100, 120),
     'wght': (200, 400, 900),
     'ital': (0, 0, 1),
-    'SPEC': (0, 0, 100),
+    'SPAC': (0, 0, 100),
 }
 AXIS_NAMES = {
-    'wdth': 'Width', 'wght': 'Weight', 'ital': 'Italic', 'SPEC': 'Spacing',
+    'wdth': 'Width', 'wght': 'Weight', 'ital': 'Italic', 'SPAC': 'Spacing',
 }
 STYLES = {
     'ss05': 'Open Four',
@@ -86,7 +86,7 @@ def check_features(tt, face):
     checked = 0
     for loc in locations:
         if loc:
-            loc = dict(zip(('wght', 'wdth', 'ital', 'SPEC'), loc))
+            loc = dict(zip(('wght', 'wdth', 'ital', 'SPAC'), loc))
         for feature, expected in cases:
             infos, _ = shape(face, '047y', loc,
                              **{name: True for name in feature.split('+')})
@@ -113,7 +113,7 @@ def check(path):
     assert name.getDebugName(2) == name.getDebugName(17) == 'Regular'
     assert name.getDebugName(6) == PREFIX + '-Regular'
     assert not any('hubot' in r.toUnicode().lower() for r in name.names)
-    assert abs(tt['head'].fontRevision - 2.012) < 1e-4
+    assert abs(tt['head'].fontRevision - 2.013) < 1e-4
     for glyph, lower, upper in [('five', 3, 18), ('five.tf', 3, 18), ('five.dnom', 2, 16)]:
         base, controls = tt['glyf']._getCoordinatesAndControls(glyph, tt['hmtx'].metrics)
         vectors = [base]
@@ -144,7 +144,7 @@ def check(path):
     assert len(instances) == 48
     styles, postscript, coordinates = set(), set(), set()
     for inst in instances:
-        assert inst.coordinates['SPEC'] == 0
+        assert inst.coordinates['SPAC'] == 0
         styles.add(name.getDebugName(inst.subfamilyNameID))
         postscript.add(name.getDebugName(inst.postscriptNameID))
         coordinates.add(tuple(inst.coordinates[tag] for tag in AXES))
@@ -152,21 +152,21 @@ def check(path):
     assert coordinates == set(product(
         (80, 100, 120), range(200, 901, 100), (0, 1), (0,)
     ))
-    # SPEC adjusts the right phantom only: loose spacing adds exactly 0.1em.
+    # SPAC adjusts the right phantom only: loose spacing adds exactly 0.1em.
     for wght, wdth, ital in product((200, 700), (80, 120), (0, 1)):
-        base = dict(wght=wght, wdth=wdth, ital=ital, SPEC=0)
+        base = dict(wght=wght, wdth=wdth, ital=ital, SPAC=0)
         for cp in (ord('A'), ord('0'), ord('y'), ord(' ')):
             gid = face.get_nominal_glyph(cp)
             face.set_variations(base)
             at_zero = face.get_glyph_h_advance(gid)
-            face.set_variations(dict(base, SPEC=100))
+            face.set_variations(dict(base, SPAC=100))
             assert face.get_glyph_h_advance(gid) - at_zero == 100
         mark = face.get_nominal_glyph(0x301)
         face.set_variations(base)
         at_zero = face.get_glyph_h_advance(mark)
-        face.set_variations(dict(base, SPEC=100))
+        face.set_variations(dict(base, SPAC=100))
         assert face.get_glyph_h_advance(mark) == at_zero == 0
-    print(path.name, len(instances), 'unique styles and SPEC advances verified')
+    print(path.name, len(instances), 'unique styles and SPAC advances verified')
     # Static Regular is the default-location cut of the variable font.
     other = TTFont(FOLDER / (PREFIX + '-Regular.ttf'))
     assert tt.getGlyphOrder() == other.getGlyphOrder()

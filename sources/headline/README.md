@@ -6,7 +6,7 @@ The upstream license and reserved-name notice are in `OFL.txt`.
 
 The build applies the following design changes reproducibly:
 
-- `build.py`: redraws the slanted-start `one` and diagonal-bar `zero`, preserves the slanted zero through the `zero` feature, centers the weight axis on the Regular, remaps the width axis so `wdth=100` corresponds to the former 94, adds the `SPEC` spacing axis, and writes named styles and STAT metadata.
+- `build.py`: redraws the slanted-start `one` and diagonal-bar `zero`, preserves the slanted zero through the `zero` feature, centers the weight axis on the Regular, remaps the width axis so `wdth=100` corresponds to the former 94, adds the `SPAC` spacing axis, and writes named styles and STAT metadata.
 - `four.py`: draws the low-crossbar, closed `four`; the original open four stays available as `ss05` (“Open Four”).
 - `lowercase.py`: draws the no-stem `seven` (original as `ss06`, “Seven with Left Stem”); replaces the default `y` with a curved-tail design (original as `ss07`, “Square-tail y”, including accented forms and layout data); and refines the upper bowl of the double-storey `a.ss01`.
 
