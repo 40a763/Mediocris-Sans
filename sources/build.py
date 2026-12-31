@@ -14,6 +14,7 @@ import tempfile
 
 from fontTools.ttLib import TTFont
 from hint import build_hinted
+from styles import prepare_variable
 
 ROOT = Path(__file__).resolve().parent.parent
 FAMILIES = ("MediocrisSans", "MediocrisSansMono")
@@ -30,6 +31,11 @@ def build(family: str, tool: str | None, hinted_only: bool) -> None:
             [sys.executable, "-m", "fontTools.ttx", "-q", "-o", str(compiled), str(source)],
             check=True,
         )
+        # The source masters start at ExtraLight. Ship a real Regular default.
+        font = TTFont(compiled)
+        prepare_variable(font)
+        compiled = Path(tmp) / 'regular-default.ttf'
+        font.save(compiled)
         if tool:
             build_hinted(compiled, family, destination, tool)
         if not hinted_only:
