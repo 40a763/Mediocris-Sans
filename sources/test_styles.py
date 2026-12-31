@@ -51,6 +51,9 @@ def check(path):
 
 
 if __name__ == '__main__':
-    for path in (Path(__file__).resolve().parents[1] / 'fonts').glob('*/*'):
-        if path.suffix in {'.ttf', '.woff2'}:
-            check(path)
+    fonts = Path(__file__).resolve().parents[1] / 'fonts'
+    # Headline has a different axis and style layout; see test_headline.py.
+    for family in ('MediocrisSans', 'MediocrisSansMono'):
+        for path in (fonts / family).iterdir():
+            if path.suffix in {'.ttf', '.woff2'}:
+                check(path)

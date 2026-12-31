@@ -12,6 +12,7 @@ from fontTools.ttLib import newTable
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.ttLib.tables.ttProgram import Program
 from fontTools.varLib.models import supportScalar
+from numeric_colon import install_numeric_colon
 
 
 def flatten_nines(font):
@@ -265,6 +266,7 @@ def merge(fam, folder, flat, work):
                 .encode(r.getEncoding())
             )
     print(fam, count, largest, "cvar", len(cv), flush=True)
+    install_numeric_colon(f)
     f.save(folder / (fam + "-Hinted-VF.ttf"))
     f.flavor = "woff2"
     f.save(folder / (fam + "-Hinted-VF.woff2"))
